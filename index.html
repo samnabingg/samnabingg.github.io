@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Samana Dahal · Full Stack Java Developer</title>
+  <meta name="description" content="Samana Dahal: full stack Java developer with 5+ years building Spring Boot microservices, Angular applications and AWS deployments across financial services, telecom and retail." />
+  <meta property="og:title" content="Samana Dahal · Full Stack Java Developer" />
+  <meta property="og:description" content="Java 21 · Spring Boot · Angular · Kafka · AWS. 5+ years across financial services, telecom and retail." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f7f5; --surface: #ffffff; --text: #16181d; --muted: #5b6170; --line: #e3e4e8;
+      --accent: #c25e00; --accent-2: #3f6d8c; --accent-soft: rgba(194, 94, 0, 0.09);
+      --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05);
+      --radius: 14px; --max: 1080px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0e1014; --surface: #161920; --text: #e8eaef; --muted: #9aa1b0; --line: #262a33;
+        --accent: #ff8a1f; --accent-2: #7aa7c7; --accent-soft: rgba(255, 138, 31, 0.12);
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0e1014; --surface: #161920; --text: #e8eaef; --muted: #9aa1b0; --line: #262a33;
+      --accent: #ff8a1f; --accent-2: #7aa7c7; --accent-soft: rgba(255, 138, 31, 0.12);
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    header.nav { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-weight: 700; font-size: 1.05rem; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { color: var(--muted); font-size: .92rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .icon-btn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); display: inline-grid; place-items: center; cursor: pointer; font-size: 1rem; }
+    .menu-btn { display: none; }
+
+    /* Hero */
+    .hero { padding: 96px 0 80px; }
+    .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .82rem; font-weight: 600; }
+    .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.2); }
+    .hero h1 { font-size: clamp(2.3rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; margin: 20px 0 16px; }
+    .hero h1 .hl { color: var(--accent); }
+    .hero p.lead { font-size: 1.12rem; color: var(--muted); max-width: 580px; }
+    .cta { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: .95rem; border: 1px solid var(--line); background: var(--surface); transition: transform .15s, border-color .2s; }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .code-card { background: #12151b; color: #d6dae3; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; border: 1px solid #232833; font-size: .84rem; }
+    .code-card .bar { display: flex; gap: 6px; padding: 12px 14px; background: #1a1e26; border-bottom: 1px solid #232833; align-items: center; }
+    .code-card .bar i { width: 11px; height: 11px; border-radius: 50%; }
+    .code-card .bar i:nth-child(1) { background: #ff5f57; } .code-card .bar i:nth-child(2) { background: #febc2e; } .code-card .bar i:nth-child(3) { background: #28c840; }
+    .code-card .bar span { margin-left: 10px; color: #7d8496; font-size: .78rem; }
+    .code-card pre { padding: 18px 20px; overflow-x: auto; line-height: 1.7; }
+    .k { color: #ff8a1f; } .a { color: #c5a5ff; } .s { color: #9ece6a; } .t { color: #7aa7c7; } .c { color: #6b7385; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+    .stat b { font-size: 1.7rem; display: block; letter-spacing: -0.02em; }
+    .stat span { color: var(--muted); font-size: .88rem; }
+
+    /* Sections */
+    section { padding: 88px 0; }
+    .section-head { margin-bottom: 40px; }
+    .section-head .tag { color: var(--accent); font-size: .85rem; font-weight: 500; }
+    .section-head h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); letter-spacing: -0.02em; margin-top: 6px; }
+    .section-head p { color: var(--muted); margin-top: 8px; max-width: 640px; }
+
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; }
+    .about-grid p { color: var(--muted); margin-bottom: 16px; font-size: 1.04rem; }
+    .about-grid p strong { color: var(--text); font-weight: 600; }
+    .facts { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 24px; align-self: start; }
+    .facts li { list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--line); font-size: .94rem; }
+    .facts li:last-child { border-bottom: 0; }
+    .facts li span:first-child { color: var(--muted); }
+    .facts li span:last-child { text-align: right; font-weight: 500; }
+
+    /* Strengths */
+    .strengths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .strength { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .strength h3 { font-size: 1.02rem; margin-bottom: 8px; }
+    .strength p { color: var(--muted); font-size: .94rem; }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .skill-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; transition: border-color .2s, transform .2s; }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .skill-card h3 { font-size: 1rem; margin-bottom: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { font-size: .8rem; padding: 5px 10px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); color: var(--text); }
+
+    /* Experience */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+    .job { position: relative; margin-bottom: 28px; }
+    .job::before { content: ""; position: absolute; left: -28px; top: 28px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+    .job-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+    .job-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .job h3 { font-size: 1.15rem; }
+    .job .company { color: var(--accent-2); font-weight: 600; }
+    .job .when { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+    .job .project-name { margin-top: 16px; font-weight: 600; font-size: .95rem; }
+    .job .project-name span { color: var(--muted); font-weight: 500; }
+    .job .summary { color: var(--muted); margin-top: 6px; font-size: .96rem; }
+    .job ul { margin: 14px 0 16px 18px; color: var(--muted); }
+    .job ul li { margin-bottom: 7px; }
+    .job ul li strong { color: var(--text); font-weight: 600; }
+    details.more { margin: -4px 0 16px; }
+    details.more summary { cursor: pointer; color: var(--accent-2); font-weight: 600; font-size: .9rem; list-style: none; }
+    details.more summary::-webkit-details-marker { display: none; }
+    details.more summary::before { content: "+ "; }
+    details.more[open] summary::before { content: "− "; }
+    details.more ul { margin-top: 12px; }
+
+    /* Education */
+    .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .edu-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .edu-card h3 { font-size: 1.08rem; }
+    .edu-card .school { color: var(--accent-2); font-weight: 600; margin-top: 4px; }
+    .edu-card .meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; color: var(--muted); font-size: .9rem; flex-wrap: wrap; }
+    .edu-card .gpa { color: var(--accent); font-weight: 700; }
+
+    /* Contact */
+    .contact-box { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 56px 32px; text-align: center; box-shadow: var(--shadow); }
+    .contact-box h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); letter-spacing: -0.02em; margin-top: 6px; }
+    .contact-box p { color: var(--muted); margin: 12px auto 28px; max-width: 540px; }
+    .contact-box .cta { justify-content: center; }
+
+    footer { padding: 32px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .skills-grid, .strengths { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .container { padding: 0 16px; }
+      .hero { padding: 56px 0 48px; }
+      section { padding: 64px 0; }
+      .skills-grid, .strengths, .edu-grid { grid-template-columns: 1fr; }
+      .timeline { padding-left: 0; } .timeline::before, .job::before { display: none; }
+      .menu-btn { display: inline-grid; }
+      .nav-links { position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); display: none; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 14px 16px; border-top: 1px solid var(--line); }
+      .nav-links .icon-btn { margin: 12px 16px; }
+      .code-card { font-size: .76rem; }
+    }
+    @media print {
+      header.nav, .code-card, .cta, footer { display: none; }
+      .reveal { opacity: 1; transform: none; }
+      details.more > ul { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="logo mono">&lt;Samana<span>/&gt;</span></a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow"><span class="dot"></span> Open to full stack Java roles</span>
+            <h1>Hi, I'm Samana Dahal.<br />I build <span class="hl">full stack Java</span> applications that hold up in production.</h1>
+            <p class="lead">
+              Full stack Java developer with 5+ years delivering Spring Boot microservices, Angular
+              front ends and AWS deployments across financial services, telecommunications and retail.
+            </p>
+            <div class="cta">
+              <a href="#contact" class="btn primary">Get in touch →</a>
+              <a href="Samana_Dahal_Resume.pdf" class="btn" target="_blank" rel="noopener">Download résumé</a>
+            </div>
+          </div>
+
+          <div class="code-card mono" aria-hidden="true">
+            <div class="bar"><i></i><i></i><i></i><span>Engineer.java</span></div>
+<pre><span class="a">@RestController</span>
+<span class="a">@RequestMapping</span>(<span class="s">"/api/samana"</span>)
+<span class="k">public class</span> <span class="t">Engineer</span> {
+
+  <span class="a">@GetMapping</span>
+  <span class="k">public</span> <span class="t">Profile</span> about() {
+    <span class="k">return new</span> <span class="t">Profile</span>(
+      <span class="s">"Full Stack Java Developer"</span>,
+      <span class="t">List</span>.of(<span class="s">"Java 21"</span>, <span class="s">"Spring Boot 3"</span>,
+              <span class="s">"Angular 21"</span>, <span class="s">"Kafka"</span>, <span class="s">"AWS"</span>),
+      <span class="s">"5+ years"</span>
+    ); <span class="c">// ☕ tested, shipped</span>
+  }
+}</pre>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat reveal"><b>5+</b><span>Years of experience</span></div>
+          <div class="stat reveal"><b>3</b><span>Industries: finance, telecom, retail</span></div>
+          <div class="stat reveal"><b>Java 21</b><span>+ Spring Boot 3 &amp; Angular 21</span></div>
+          <div class="stat reveal"><b>4.0</b><span>GPA · M.S. &amp; B.S. in CS</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="tag mono">// about me</div>
+          <h2>Back end to browser, design to production</h2>
+        </div>
+        <div class="about-grid">
+          <div class="reveal">
+            <p>
+              I build <strong>REST APIs and microservices with Java and Spring Boot</strong>, backed by SQL and
+              document databases, and the <strong>Angular</strong> interfaces that sit on top of them, with
+              attention to reusable components, form behavior and accessible screens.
+            </p>
+            <p>
+              I deploy to <strong>AWS</strong> (EKS, ECS, EC2, RDS, S3, CloudWatch) and spend a lot of time on what
+              keeps systems dependable: <strong>Kafka integrations</strong>, automated testing, performance tuning and
+              production troubleshooting.
+            </p>
+            <p>
+              I take features from high-level design through release, coordinate across teams and mentor other
+              developers. I use <strong>Claude Code</strong> for research and prototyping, and check the results
+              with tests and code review.
+            </p>
+          </div>
+          <ul class="facts reveal">
+            <li><span>Role</span><span>Senior Software Engineer</span></li>
+            <li><span>Current</span><span>Swift</span></li>
+            <li><span>Back end</span><span>Java 21 · Spring Boot 3</span></li>
+            <li><span>Front end</span><span>Angular · TypeScript · RxJS</span></li>
+            <li><span>Cloud</span><span>AWS · Docker · Kubernetes</span></li>
+            <li><span>Education</span><span>M.S. Applied CS</span></li>
+          </ul>
+        </div>
+
+        <div class="strengths" style="margin-top:40px">
+          <div class="strength reveal">
+            <h3>Reliable distributed systems</h3>
+            <p>Transactional outbox, Kafka retry topics and dead-letter routing, Resilience4j circuit breakers, and idempotent replay.</p>
+          </div>
+          <div class="strength reveal">
+            <h3>Performance under load</h3>
+            <p>Java 21 virtual threads with bounded concurrency, PostgreSQL execution-plan tuning, and k6/JMeter load testing against latency thresholds.</p>
+          </div>
+          <div class="strength reveal">
+            <h3>Modern, well-tested front ends</h3>
+            <p>Staged Angular upgrades (8 → 21), typed reactive forms, RxJS service flows, and Vitest and Cypress coverage.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="tag mono">// tech stack</div>
+          <h2>Skills &amp; tools</h2>
+          <p>What I use to design, build, test, ship and run full stack applications.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <h3>Languages</h3>
+            <div class="chips"><span class="chip">Java 8 / 11 / 17 / 21</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">SQL</span><span class="chip">PL/SQL</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Back end</h3>
+            <div class="chips"><span class="chip">Spring Boot 2 &amp; 3</span><span class="chip">Spring MVC</span><span class="chip">Spring Security</span><span class="chip">Spring Data JPA</span><span class="chip">Hibernate</span><span class="chip">REST APIs</span><span class="chip">OpenAPI</span><span class="chip">Resilience4j</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Front end</h3>
+            <div class="chips"><span class="chip">Angular 11 / 14 / 16 / 18 / 21</span><span class="chip">RxJS</span><span class="chip">Reactive Forms</span><span class="chip">HTML5</span><span class="chip">CSS3</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Data &amp; messaging</h3>
+            <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">DynamoDB</span><span class="chip">Apache Kafka</span><span class="chip">Avro</span><span class="chip">Schema Registry</span><span class="chip">Indexing &amp; transactions</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>AWS</h3>
+            <div class="chips"><span class="chip">EKS</span><span class="chip">ECS / Fargate</span><span class="chip">EC2</span><span class="chip">RDS</span><span class="chip">S3</span><span class="chip">CloudWatch</span><span class="chip">Parameter Store</span><span class="chip">Secrets Manager</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Build &amp; delivery</h3>
+            <div class="chips"><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Helm</span><span class="chip">Maven</span><span class="chip">GitHub Actions</span><span class="chip">Jenkins</span><span class="chip">Git</span><span class="chip">Linux</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Testing</h3>
+            <div class="chips"><span class="chip">JUnit 5</span><span class="chip">Mockito</span><span class="chip">Testcontainers</span><span class="chip">Vitest</span><span class="chip">Jasmine / Karma</span><span class="chip">Cypress</span><span class="chip">k6</span><span class="chip">JMeter</span><span class="chip">Postman</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Security &amp; observability</h3>
+            <div class="chips"><span class="chip">OAuth2</span><span class="chip">JWT</span><span class="chip">RBAC</span><span class="chip">SonarQube</span><span class="chip">JFrog Xray</span><span class="chip">SLF4J / Logback</span><span class="chip">Correlation IDs</span></div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>AI &amp; collaboration</h3>
+            <div class="chips"><span class="chip">Claude Code</span><span class="chip">Technical design</span><span class="chip">API contracts</span><span class="chip">Agile delivery</span><span class="chip">Mentoring</span><span class="chip">Production support</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="tag mono">// experience</div>
+          <h2>Where I've worked</h2>
+        </div>
+        <div class="timeline">
+
+          <div class="job reveal">
+            <div class="job-card">
+              <div class="job-top">
+                <div>
+                  <h3>Senior Software Engineer</h3>
+                  <div class="company">Swift · Manassas, VA</div>
+                </div>
+                <div class="when mono">Nov 2024 — Present</div>
+              </div>
+              <div class="project-name">Service Usage &amp; Invoice Portal <span>· Financial services</span></div>
+              <p class="summary">Brings service-usage records and invoice details into one place for financial-institution administrators and billing teams, with reconciliation jobs and per-institution access controls.</p>
+              <ul>
+                <li>Built <strong>Java 21 REST APIs with Spring Boot</strong> with request validation, centralized exception handling and explicit transaction boundaries for consistent behavior under concurrent load.</li>
+                <li>Applied <strong>Java 21 virtual threads</strong> to blocking downstream calls, bounding concurrency with semaphores and request deadlines.</li>
+                <li>Implemented <strong>Kafka producers with a transactional outbox</strong>, plus retry topics and dead-letter routing with idempotent replay.</li>
+                <li>Delivered an incremental <strong>Angular 18 → 21 upgrade</strong>, replacing duplicated screen logic with typed reactive forms and reusable RxJS flows.</li>
+                <li>Tuned <strong>PostgreSQL on AWS RDS</strong> with execution plans and composite indexes to reduce contention; deployed to <strong>AWS EKS</strong> through Helm releases.</li>
+                <li>Owned features from <strong>high-level design through production</strong>, coordinated cross-team dependencies and mentored developers.</li>
+              </ul>
+              <details class="more">
+                <summary>More from this role</summary>
+                <ul>
+                  <li>Protected integrations with Resilience4j circuit breakers, bounded retries and timeouts, verified against simulated downstream failures.</li>
+                  <li>Implemented Spring Security resource-server configuration with OAuth2 and JWT, enforcing role-based access at controller and service boundaries.</li>
+                  <li>Versioned Kafka event contracts with Avro and Confluent Schema Registry, enforcing backward-compatible changes.</li>
+                  <li>Built DynamoDB persistence with partition/sort key design and conditional writes to prevent conflicting updates.</li>
+                  <li>Designed k6 load and spike scenarios using latency percentiles and error-rate thresholds to prioritize bottlenecks.</li>
+                  <li>Managed feature flags in AWS Systems Manager Parameter Store with cached refresh and safe defaults for controlled rollouts.</li>
+                  <li>Migrated Maven pipelines from Jenkins to GitHub Actions, keeping SonarQube quality gates and controlled AWS promotions.</li>
+                  <li>Migrated Angular unit tests to Vitest and automated Cypress scenarios for validation, navigation and permission boundaries.</li>
+                  <li>Wrote JUnit 5 / Mockito unit tests and Testcontainers integration tests; resolved JFrog Xray dependency findings.</li>
+                  <li>Built a Node.js utility that pulls Figma, Confluence and Jira context into structured files for Claude Code; used Claude Code to trace legacy Java workflows, with results verified through JUnit.</li>
+                </ul>
+              </details>
+              <div class="chips"><span class="chip">Java 21</span><span class="chip">Spring Boot 3</span><span class="chip">Angular 21</span><span class="chip">Kafka</span><span class="chip">PostgreSQL</span><span class="chip">DynamoDB</span><span class="chip">AWS EKS</span><span class="chip">Helm</span><span class="chip">GitHub Actions</span></div>
+            </div>
+          </div>
+
+          <div class="job reveal">
+            <div class="job-card">
+              <div class="job-top">
+                <div>
+                  <h3>Full Stack Java Developer</h3>
+                  <div class="company">Comcast · Reston, VA</div>
+                </div>
+                <div class="when mono">Jul 2022 — Oct 2024</div>
+              </div>
+              <div class="project-name">Subscriber Service Activation Console <span>· Telecommunications</span></div>
+              <p class="summary">A shared view of pending broadband orders, activation results and tasks for service representatives and provisioning teams, with live status updates from downstream systems.</p>
+              <ul>
+                <li>Built <strong>Java 17 REST APIs</strong> and migrated services from <strong>Spring Boot 2.7 to 3.1</strong>, adapting dependencies for Jakarta compatibility.</li>
+                <li>Parallelized independent lookups with <strong>CompletableFuture</strong> and a bounded ExecutorService, with timeouts so slow dependencies couldn't exhaust workers.</li>
+                <li>Moved <strong>Angular 14 → 16</strong> through staged upgrades with lazy-loaded routes, and used RxJS to cancel stale requests.</li>
+                <li>Built <strong>Kafka producers and listeners</strong> with correlation headers, and set up <strong>CloudWatch</strong> searches and alarms to trace requests across services.</li>
+                <li>Containerized services for <strong>AWS ECS / Fargate</strong>, replacing manual deployments; integrated Secrets Manager for runtime credentials.</li>
+              </ul>
+              <details class="more">
+                <summary>More from this role</summary>
+                <ul>
+                  <li>Defined API contracts with OpenAPI, coordinating versioned payloads and error conventions with consuming teams.</li>
+                  <li>Improved MySQL access on RDS with indexed joins, pagination and targeted projections.</li>
+                  <li>Modeled nested MongoDB documents for configurable settings with targeted indexes and schema validation.</li>
+                  <li>Issued S3 presigned URLs after authorization checks, with short expirations and scoped permissions.</li>
+                  <li>Load-tested Kafka flows with JMeter, tuning partitions, batching and listener concurrency.</li>
+                  <li>Expanded JUnit 5 / Mockito and Jasmine / Karma coverage; maintained Jenkins pipelines with gated promotions.</li>
+                  <li>Clarified acceptance criteria with QA and product and broke changes into deliverable increments.</li>
+                </ul>
+              </details>
+              <div class="chips"><span class="chip">Java 17</span><span class="chip">Spring Boot 3.1</span><span class="chip">Angular 16</span><span class="chip">Kafka</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">AWS ECS</span><span class="chip">Jenkins</span></div>
+            </div>
+          </div>
+
+          <div class="job reveal">
+            <div class="job-card">
+              <div class="job-top">
+                <div>
+                  <h3>Java Developer</h3>
+                  <div class="company">Fusemachines · New York, NY</div>
+                </div>
+                <div class="when mono">Jan 2020 — Nov 2021</div>
+              </div>
+              <div class="project-name">Stock Planning &amp; Replenishment Application <span>· Retail</span></div>
+              <p class="summary">Stock checks and replenishment requests for a multi-location retail client, with a supervisor review view and scheduled catalogue and inventory updates.</p>
+              <ul>
+                <li>Created <strong>Java 11 Spring Boot</strong> endpoints with validation and exception handling, and supported upgrades from 2.2 to 2.5.</li>
+                <li>Implemented <strong>Angular 8 / 11</strong> screens with reactive forms, reusable validators and typed HTTP services.</li>
+                <li>Mapped MySQL with <strong>Spring Data JPA and Hibernate</strong>; sped up slow queries using execution plans and targeted indexes.</li>
+                <li>Secured endpoints with <strong>Spring Security and JWT</strong>; deployed to <strong>AWS EC2</strong> and added S3 uploads with content validation.</li>
+              </ul>
+              <details class="more">
+                <summary>More from this role</summary>
+                <ul>
+                  <li>Scheduled Spring Boot import jobs with row-level validation and restart safeguards.</li>
+                  <li>Wrote JUnit 5 / Mockito and Jasmine / Karma tests before peer review.</li>
+                  <li>Documented REST examples in Postman and reproduced integration defects with QA.</li>
+                  <li>Automated Maven builds through Jenkins; added SLF4J / Logback structured logging forwarded to CloudWatch.</li>
+                </ul>
+              </details>
+              <div class="chips"><span class="chip">Java 11</span><span class="chip">Spring Boot 2</span><span class="chip">Angular 11</span><span class="chip">MySQL</span><span class="chip">Hibernate</span><span class="chip">AWS EC2</span><span class="chip">Jenkins</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="tag mono">// education</div>
+          <h2>Education</h2>
+        </div>
+        <div class="edu-grid">
+          <div class="edu-card reveal">
+            <h3>M.S. Applied Computer Science</h3>
+            <div class="school">Southeast Missouri State University</div>
+            <div class="meta"><span class="gpa">GPA 4.0</span><span>Cape Girardeau, MO</span></div>
+          </div>
+          <div class="edu-card reveal">
+            <h3>B.S. Computer Science</h3>
+            <div class="school">Southeast Missouri State University</div>
+            <div class="meta"><span class="gpa">GPA 4.0</span><span>Cape Girardeau, MO</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div class="tag mono" style="color:var(--accent)">// contact</div>
+          <h2>Let's talk</h2>
+          <p>I'm open to full stack and backend Java engineering roles. Email or LinkedIn reaches me fastest.</p>
+          <div class="cta">
+            <a href="mailto:dahalsamana2@gmail.com" class="btn primary">✉ dahalsamana2@gmail.com</a>
+            <a href="https://www.linkedin.com/in/samana-dahal-3835321b3" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+            <a href="Samana_Dahal_Resume.pdf" target="_blank" rel="noopener" class="btn">Résumé (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year"></span> Samana Dahal</span>
+      <span class="mono">Built with HTML &amp; CSS ☕</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const navLinks = document.getElementById('navLinks');
+    const menuBtn = document.getElementById('menuBtn');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    const root = document.documentElement;
+    try { const saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const next = current === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    }
+  </script>
+</body>
+</html>
